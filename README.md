@@ -41,13 +41,20 @@ Get-FileHash "Epic Claimer v1 - Windows Edition_1.1.0_x64-setup.exe" -Algorithm 
 
 Cocokkan nilai hash yang muncul dengan yang tertera pada halaman [GitHub Releases](https://github.com/Javadictator/Epic-Claimer-v1/releases).
 
-## Cara Build Lokal
+## Cara Build Lokal (perhatikan struktur penulisan)
 ```powershell
-cd C:\Users\Ebanet\Downloads\Project\EpicClaimer
+cd **PATH** **folder** **Project**,(contoh: **C:\Users\Project**)
 npm install
 npm run tauri dev
 npm run tauri build
 ```
+
+## Cara Clone dari github
+git clone https://github.com/Javadictator/Epic-Claimer-v1.git
+cd Epic-Claimer-v1
+npm install
+npm run tauri dev
+npm run tauri build
 
 ## Berkontribusi & Kontak
 - Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi **Terusan Network** (tag: `v1.1.0`).
