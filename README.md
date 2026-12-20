@@ -27,7 +27,7 @@ Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `v1.1.0`
 - **Multi-Akun & Isolasi Profil:** Setiap akun memiliki direktori sesi WebView2 terpisah di `./data/profiles/<account_id>` sehingga tidak saling menimpa sesi login.
 - **Alur Periksa Status & Klaim Terpisah:** Tekan **Periksa Status** → jika belum dimiliki berganti menjadi tombol **Klaim** → jika sudah dimiliki terkunci menjadi **Sudah Diklaim** untuk katalog aktif.
 - **Reset Otomatis Saat Katalog Berubah:** Menekan **Perbarui Jadwal** mereset status klaim akun ke `Siap` apabila daftar game gratis berbeda dari katalog sebelumnya.
-- **Background Process & Verifikasi Sesi Otomatis:** Memeriksa sesi saat aplikasi dibuka dengan paralelisme terbatas (ringan untuk 36+ akun) serta mendeteksi tantangan PIN/2FA agar antrean tidak macet.
+- **Background Process & Verifikasi Sesi Otomatis:** Memeriksa sesi saat aplikasi dibuka dengan paralelisme terbatas (masih tegolong ringan untuk 50+ akun) serta mendeteksi tantangan PIN/2FA agar antrean tidak macet.
 - **Alarm Windows 11 Terintegrasi:** *Estimate Next Schedule* opsional (default kosong). Saat **Ingatkan perangkat** diaktifkan, aplikasi mendaftarkan alarm resmi `EpicClaimerAlarm` di *Windows Task Scheduler* dengan suara bawaan Windows (`Alarm01.wav`).
 - **Cadangan Profil Ringan (`.epbak`):** Ekspor dan impor daftar akun, pengaturan, serta sesi penting tanpa *cache* berat WebView2.
 - **Build & Rilis Otomatis GitHub Actions:** Setiap tag `v*` otomatis membangun *installer* NSIS (`.exe`) dan menghitung **SHA-256** pada halaman Releases.
@@ -50,7 +50,7 @@ npm run tauri build
 ```
 
 ## Berkontribusi & Kontak
-- Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi **Terusan Network** (tag: `aplikasi`).
+- Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi **Terusan Network** (tag: `v1.1.0`).
 - **Pengembang:** Willy Asyraf (`willyasyraf@protonmail.com`)
 - **Perusahaan:** Terusan Network
 - **Facebook:** https://www.facebook.com/profile.php?id=61569349890314
