@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for Epic Claimer",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "notification:default"
+  ]
+}
