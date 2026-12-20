@@ -8,7 +8,7 @@
 
 Aplikasi desktop Windows ringan berbasis **Tauri v2 + Rust + React 19** untuk memantau jadwal dan mengklaim game gratis **Epic Games Store** secara otomatis pada banyak akun dengan isolasi profil terpisah.
 
-Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `aplikasi`
+Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `v1.1.0`
 
 ---
 
