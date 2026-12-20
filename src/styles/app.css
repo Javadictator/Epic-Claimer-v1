@@ -327,15 +327,17 @@ input:disabled {
 .account-list.is-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
   align-content: start;
 }
 
 .account-card {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   gap: 7px;
   min-width: 0;
-  overflow: hidden;
+  min-height: max-content;
 }
 
 .account-card:hover {
