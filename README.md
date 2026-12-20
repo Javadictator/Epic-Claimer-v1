@@ -5,6 +5,7 @@
 [![Framework](https://img.shields.io/badge/framework-Tauri%20v2-24c8db?style=flat-square&logo=tauri)](https://tauri.app/)
 [![Language](https://img.shields.io/badge/language-Rust%20%2B%20React%2019-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
+[![Release Windows Installer](https://github.com/Javadictator/Epic-Claimer-v1/actions/workflows/release.yml/badge.svg?event=workflow_run)](https://github.com/Javadictator/Epic-Claimer-v1/actions/workflows/release.yml)
 
 Aplikasi desktop Windows ringan berbasis **Tauri v2 + Rust + React 19** untuk memantau jadwal dan mengklaim game gratis **Epic Games Store** secara otomatis pada banyak akun dengan isolasi profil terpisah.
 
