@@ -1501,6 +1501,182 @@ async fn check_and_claim_account(
     Ok(())
 }
 
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct UpdateInfo {
+    has_update: bool,
+    current_version: String,
+    latest_version: String,
+    download_url: String,
+    release_url: String,
+    release_notes: String,
+}
+
+fn parse_semver(v: &str) -> (u32, u32, u32) {
+    let clean = v.trim().trim_start_matches(|c| c == 'v' || c == 'V');
+    let mut parts = clean.split('.').map(|p| {
+        p.chars()
+            .take_while(|c| c.is_ascii_digit())
+            .collect::<String>()
+            .parse::<u32>()
+            .unwrap_or(0)
+    });
+    (
+        parts.next().unwrap_or(0),
+        parts.next().unwrap_or(0),
+        parts.next().unwrap_or(0),
+    )
+}
+
+#[tauri::command]
+async fn check_app_update() -> Result<UpdateInfo, String> {
+    let current = env!("CARGO_PKG_VERSION").to_string();
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(12))
+        .user_agent(format!("EpicClaimer/{}", current))
+        .build()
+        .map_err(|e| format!("Gagal membuat HTTP client: {}", e))?;
+
+    let resp = client
+        .get("https://api.github.com/repos/Javadictator/Epic-Claimer-v1/releases/latest")
+        .send()
+        .await
+        .map_err(|e| format!("Gagal memeriksa pembaruan: {}", e))?;
+
+    if !resp.status().is_success() {
+        return Err(format!("GitHub API status: {}", resp.status()));
+    }
+
+    let json: serde_json::Value = resp
+        .json()
+        .await
+        .map_err(|e| format!("Gagal membaca data rilis: {}", e))?;
+
+    let tag_name = json
+        .get("tag_name")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    let latest_clean = tag_name.trim().trim_start_matches(|c| c == 'v' || c == 'V').to_string();
+    let release_url = json
+        .get("html_url")
+        .and_then(|v| v.as_str())
+        .unwrap_or("https://github.com/Javadictator/Epic-Claimer-v1/releases/latest")
+        .to_string();
+    let release_notes = json
+        .get("body")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+
+    let mut download_url = String::new();
+    if let Some(assets) = json.get("assets").and_then(|v| v.as_array()) {
+        for asset in assets {
+            let name = asset.get("name").and_then(|v| v.as_str()).unwrap_or("");
+            if name.eq_ignore_ascii_case("EpicClaimer-Portable.exe")
+                || (name.to_lowercase().contains("portable") && name.to_lowercase().ends_with(".exe"))
+            {
+                if let Some(url) = asset.get("browser_download_url").and_then(|v| v.as_str()) {
+                    download_url = url.to_string();
+                    break;
+                }
+            }
+        }
+    }
+
+    let has_update = !latest_clean.is_empty() && parse_semver(&latest_clean) > parse_semver(&current);
+
+    Ok(UpdateInfo {
+        has_update,
+        current_version: current,
+        latest_version: if latest_clean.is_empty() { tag_name } else { latest_clean },
+        download_url,
+        release_url,
+        release_notes,
+    })
+}
+
+#[tauri::command]
+async fn apply_app_update(app: AppHandle, download_url: String) -> Result<(), String> {
+    if download_url.trim().is_empty() {
+        return Err("Tautan unduhan berkas pembaruan tidak tersedia.".to_string());
+    }
+
+    let current_exe = std::env::current_exe()
+        .map_err(|e| format!("Gagal mendeteksi lokasi aplikasi: {}", e))?;
+    let exe_dir = current_exe
+        .parent()
+        .ok_or_else(|| "Folder aplikasi tidak valid.".to_string())?;
+
+    let tmp_exe = exe_dir.join("epic-claimer.update.tmp.exe");
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(180))
+        .user_agent(format!("EpicClaimer/{}", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| format!("Gagal membuat HTTP client: {}", e))?;
+
+    let resp = client
+        .get(&download_url)
+        .send()
+        .await
+        .map_err(|e| format!("Gagal mengunduh pembaruan: {}", e))?;
+
+    if !resp.status().is_success() {
+        return Err(format!("Gagal mengunduh pembaruan (HTTP {}).", resp.status()));
+    }
+
+    let bytes = resp
+        .bytes()
+        .await
+        .map_err(|e| format!("Gagal membaca berkas pembaruan: {}", e))?;
+
+    if bytes.len() < 1_000_000 {
+        return Err("Berkas pembaruan terlalu kecil atau tidak valid.".to_string());
+    }
+
+    fs::write(&tmp_exe, &bytes)
+        .map_err(|e| format!("Gagal menyimpan berkas sementara (coba jalankan sebagai Administrator): {}", e))?;
+
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+
+        let bat_path = std::env::temp_dir().join("epic_claimer_self_update.bat");
+        let cur_str = current_exe.to_string_lossy().replace('"', "");
+        let tmp_str = tmp_exe.to_string_lossy().replace('"', "");
+        let bat_content = format!(
+            "@echo off\r\n\
+timeout /t 2 /nobreak >nul\r\n\
+set \"CUR={cur}\"\r\n\
+set \"TMP={tmp}\"\r\n\
+for /L %%i in (1,1,15) do (\r\n\
+  move /Y \"%TMP%\" \"%CUR%\" >nul 2>&1\r\n\
+  if not exist \"%TMP%\" goto DONE\r\n\
+  timeout /t 1 /nobreak >nul\r\n\
+)\r\n\
+:DONE\r\n\
+start \"\" \"%CUR%\"\r\n\
+del \"%~f0\"\r\n",
+            cur = cur_str,
+            tmp = tmp_str
+        );
+
+        fs::write(&bat_path, bat_content)
+            .map_err(|e| format!("Gagal membuat skrip pembaruan: {}", e))?;
+
+        let _ = std::process::Command::new("cmd")
+            .args(["/C", &bat_path.to_string_lossy()])
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .map_err(|e| format!("Gagal menjalankan pembaruan otomatis: {}", e))?;
+    }
+
+    app.exit(0);
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -1665,6 +1841,8 @@ pub fn run() {
             verify_account_session,
             sync_account_purchases,
             check_and_claim_account,
+            check_app_update,
+            apply_app_update,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
