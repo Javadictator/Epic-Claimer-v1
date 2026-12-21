@@ -1,9 +1,9 @@
 [package]
 name = "epic-claimer"
-version = "1.1.0"
-edition = "2021"
+version = "1.1.1"
+edition = "2026"
 authors = ["Willy Asyraf <willyasyraf@protonmail.com>"]
-description = "Epic Claimer v1.1.0 - Windows Edition by Terusan Network"
+description = "Epic Claimer v1.1.1 - Windows Edition by Terusan Network"
 
 [lib]
 name = "epic_claimer_lib"
