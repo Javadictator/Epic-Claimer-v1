@@ -6,7 +6,7 @@ Seluruh perubahan penting pada **Epic Claimer - Windows Edition** didokumentasik
 
 ### Ditambahkan
 - **Pembaruan Otomatis (NSIS & Portable):** Tombol notifikasi pembaruan di *header* akan muncul otomatis saat versi baru tersedia di GitHub Releases. Aplikasi mengunduh dan mengganti berkas `.exe` secara langsung tanpa perlu memasang ulang NSIS manual dan tanpa menghapus folder `data\`.
-- **Hapus Data Portabel saat Uninstall:** Menambahkan *hook* NSIS (`src-tauri/nsis/hooks.nsh`) agar opsi centang hapus data aplikasi ikut membersihkan folder `data\` secara tuntas.
+- **Hapus Data Portabel saat Uninstall:** Menambahkan *hook* NSIS (`src-tauri/nsis/hooks.nsh`) agar opsi centang hapus data aplikasi ikut membersihkan folder `data\` secara tuntas. Pembaruan sudah ada di versi sebelumnya, pendokumentasian hanya memperjelas.
 
 ### Diperbaiki
 - **Scroll Daftar Kartu Akun:** Memisahkan wadah *scroll* (`.account-list`) dari *grid* kartu akun (`.account-grid` / `.account-stack`), sehingga seluruh kartu tetap berukuran penuh dan dapat di-*scroll* ke bawah saat jumlah akun banyak atau saat panel *Log Aktivitas* dibuka.
