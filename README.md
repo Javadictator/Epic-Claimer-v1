@@ -15,7 +15,7 @@ Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `v1.1.1`
 
 ## Demo Interaktif
 
-![Demo Alur Epic Claimer v1.1.0](docs/demo.gif)
+![Demo Alur Epic Claimer v1.1.1](docs/demo.gif)
 
 ## Tangkapan Layar
 
@@ -36,7 +36,7 @@ Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `v1.1.1`
 Setiap rilis di GitHub menyertakan berkas `SHA256SUMS.txt` dan tabel checksum SHA-256 pada catatan rilis. Untuk memverifikasi keaslian *installer* di Windows PowerShell:
 
 ```powershell
-Get-FileHash "Epic Claimer v1 - Windows Edition_1.1.0_x64-setup.exe" -Algorithm SHA256
+Get-FileHash "Epic Claimer v1 - Windows Edition_1.1.1_x64-setup.exe" -Algorithm SHA256
 ```
 
 Cocokkan nilai hash yang muncul dengan yang tertera pada halaman [GitHub Releases](https://github.com/Javadictator/Epic-Claimer-v1/releases).
@@ -60,7 +60,7 @@ npm run tauri build
 ```
 
 ## Berkontribusi & Kontak
-- Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi **Terusan Network** (tag: `v1.1.0`).
+- Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi **Terusan Network** (tag: `v1.1.1`).
 - **Pengembang:** Willy Asyraf (`willyasyraf@protonmail.com`)
 - **Perusahaan:** Terusan Network
 - **Facebook:** https://www.facebook.com/profile.php?id=61569349890314
