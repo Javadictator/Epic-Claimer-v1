@@ -1,6 +1,6 @@
-# Epic Claimer v1.1.0 - Windows Edition
+# Epic Claimer v1.1.1 - Windows Edition
 
-[![Release](https://img.shields.io/badge/release-v1.1.0-3b82f6?style=flat-square&logo=github)](https://github.com/Javadictator/Epic-Claimer-v1/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.1-3b82f6?style=flat-square&logo=github)](https://github.com/Javadictator/Epic-Claimer-v1/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078d4?style=flat-square&logo=windows)](https://github.com/Javadictator/Epic-Claimer-v1/releases)
 [![Framework](https://img.shields.io/badge/framework-Tauri%20v2-24c8db?style=flat-square&logo=tauri)](https://tauri.app/)
 [![Language](https://img.shields.io/badge/language-Rust%20%2B%20React%2019-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
@@ -9,7 +9,7 @@
 
 Aplikasi desktop Windows ringan berbasis **Tauri v2 + Rust + React 19** untuk memantau jadwal dan mengklaim game gratis **Epic Games Store** secara otomatis pada banyak akun dengan isolasi profil terpisah.
 
-Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `v1.1.0`
+Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `v1.1.1`
 
 ---
 
