@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import {
+  ArrowUpCircle,
   BellRing,
   CalendarClock,
   CheckCircle2,
@@ -30,7 +31,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import type { Account, AppSettings, FreeGameItem, LogEntry } from "./types";
+import type { Account, AppSettings, FreeGameItem, LogEntry, UpdateInfo } from "./types";
 import logoImg from "./assets/logo.png";
 import { playClickSound, playSuccessSound, playWarnSound } from "./utils/sfx";
 
@@ -170,6 +171,10 @@ export default function App() {
   // Modal Pengaturan & Tentang
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
+  const [updateModalOpen, setUpdateModalOpen] = useState(false);
+  const [updatingApp, setUpdatingApp] = useState(false);
+  const [updateError, setUpdateError] = useState("");
 
   const pushLog = (level: LogEntry["level"], message: string) => {
     const time = new Date().toLocaleTimeString("id-ID", { hour12: false });
@@ -178,6 +183,39 @@ export default function App() {
       ...prev.slice(0, 199),
     ]);
   };
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      invoke<UpdateInfo>("check_app_update")
+        .then((info) => {
+          if (info && info.hasUpdate) {
+            setUpdateInfo(info);
+            pushLog("success", `Pembaruan baru tersedia: v${info.latestVersion}`);
+          }
+        })
+        .catch(() => {});
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  async function handleApplyUpdate() {
+    if (!updateInfo) return;
+    playClickSound();
+    setUpdateError("");
+    if (!updateInfo.downloadUrl) {
+      await invoke("open_external_url", { url: updateInfo.releaseUrl }).catch(() => {});
+      return;
+    }
+    setUpdatingApp(true);
+    try {
+      pushLog("info", `Mengunduh pembaruan v${updateInfo.latestVersion}...`);
+      await invoke("apply_app_update", { downloadUrl: updateInfo.downloadUrl });
+    } catch (err) {
+      setUpdatingApp(false);
+      setUpdateError(String(err));
+      playWarnSound();
+    }
+  }
 
   useEffect(() => {
     freeGamesRef.current = freeGames;
@@ -738,6 +776,20 @@ export default function App() {
           </div>
         </div>
         <div className="header-actions">
+          {updateInfo?.hasUpdate && (
+            <button
+              className="update-btn"
+              onClick={() => {
+                playClickSound();
+                setUpdateError("");
+                setUpdateModalOpen(true);
+              }}
+              title={`Pembaruan v${updateInfo.latestVersion} tersedia — klik untuk perbarui otomatis`}
+            >
+              <ArrowUpCircle size={14} />
+              <span>v{updateInfo.latestVersion}</span>
+            </button>
+          )}
           <button
             className="icon-btn"
             onClick={() => openProxyModal(null)}
@@ -1343,6 +1395,61 @@ export default function App() {
       )}
 
       {/* Modal Tentang Aplikasi (About) */}
+      {updateModalOpen && updateInfo && (
+        <div className="modal-backdrop" onClick={() => !updatingApp && setUpdateModalOpen(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <strong style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <ArrowUpCircle size={16} color="#4ade80" /> Pembaruan Tersedia
+              </strong>
+              {!updatingApp && (
+                <button
+                  className="icon-btn"
+                  onClick={() => {
+                    playClickSound();
+                    setUpdateModalOpen(false);
+                  }}
+                >
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+            <div className="modal-body" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ fontSize: 12.5 }}>
+                Versi baru <strong>v{updateInfo.latestVersion}</strong> tersedia (saat ini{" "}
+                <strong>v{updateInfo.currentVersion}</strong>). Pembaruan langsung mengganti berkas
+                aplikasi tanpa menghapus folder <code>data/</code> maupun sesi akun Anda.
+              </div>
+              {updateInfo.releaseNotes && (
+                <div className="update-notes-box">{updateInfo.releaseNotes}</div>
+              )}
+              {updateError && (
+                <div style={{ color: "#f87171", fontSize: 11.5 }}>{updateError}</div>
+              )}
+            </div>
+            <div className="modal-footer">
+              <button
+                className="ghost-btn"
+                disabled={updatingApp}
+                onClick={() => {
+                  playClickSound();
+                  invoke("open_external_url", { url: updateInfo.releaseUrl }).catch(() => {});
+                }}
+              >
+                Buka GitHub
+              </button>
+              <button
+                className="primary-btn"
+                disabled={updatingApp}
+                onClick={() => void handleApplyUpdate()}
+              >
+                {updatingApp ? "Mengunduh & Memasang..." : "Perbarui Sekarang"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {aboutOpen && (
         <div className="modal-backdrop" onClick={() => setAboutOpen(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>

@@ -55,3 +55,12 @@ export interface LogEntry {
   level: "info" | "success" | "warn" | "error";
   message: string;
 }
+
+export interface UpdateInfo {
+  hasUpdate: boolean;
+  currentVersion: string;
+  latestVersion: string;
+  downloadUrl: string;
+  releaseUrl: string;
+  releaseNotes: string;
+}
