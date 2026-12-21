@@ -957,13 +957,14 @@ export default function App() {
         </div>
       </section>
 
-      <section className={`account-list ${accounts.length > 2 ? "is-grid" : ""}`}>
+      <section className="account-list">
         {accounts.length === 0 ? (
           <div className="empty-state">
             Belum ada akun terdaftar. Tekan tombol + di kanan atas untuk masuk.
           </div>
         ) : (
-          accounts.map((acc) => {
+          <div className={accounts.length > 2 ? "account-grid" : "account-stack"}>
+            {accounts.map((acc) => {
             const isClaimDone =
               acc.claimStatus === "already_claimed" || acc.claimStatus === "claimed";
             const isUnclaimed = acc.claimStatus === "unclaimed";
@@ -1072,7 +1073,8 @@ export default function App() {
                 )}
               </div>
             );
-          })
+            })}
+          </div>
         )}
       </section>
 
