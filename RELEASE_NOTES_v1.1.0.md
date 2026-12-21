@@ -1,4 +1,4 @@
-# Epic Claimer v1.1.0 - Windows Edition
+# Epic Claimer v1.1.1 - Windows Edition
 
 Pembaruan besar yang berfokus pada akurasi alur klaim, kestabilan multi-akun (36+ akun), tampilan profesional dengan logo baru, serta integrasi alarm Windows 11.
 
@@ -15,7 +15,7 @@ Pembaruan besar yang berfokus pada akurasi alur klaim, kestabilan multi-akun (36
 - `EpicClaimer.exe` — Versi *Portable*
 
 ## Cara Memperbarui
-Tutup aplikasi versi sebelumnya, lalu jalankan *installer* `v1.1.0` atau timpa berkas *portable* (folder `./data/` berisi profil akun dan pengaturan Anda akan tetap aman).
+Tutup aplikasi versi sebelumnya, lalu jalankan *installer* `v1.1.1` atau timpa berkas *portable* (folder `./data/` berisi profil akun dan pengaturan Anda akan tetap aman).
 
 ## Catatan Pengembang
 - Pengembang: Willy Asyraf (Terusan Network)
