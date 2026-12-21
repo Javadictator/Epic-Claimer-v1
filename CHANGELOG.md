@@ -2,6 +2,19 @@
 
 Seluruh perubahan penting pada **Epic Claimer - Windows Edition** didokumentasikan di berkas ini.
 
+## [1.1.1] - 2026-12-21
+
+### Ditambahkan
+- **Pembaruan Otomatis (NSIS & Portable):** Tombol notifikasi pembaruan di *header* akan muncul otomatis saat versi baru tersedia di GitHub Releases. Aplikasi mengunduh dan mengganti berkas `.exe` secara langsung tanpa perlu memasang ulang NSIS manual dan tanpa menghapus folder `data\`.
+- **Hapus Data Portabel saat Uninstall:** Menambahkan *hook* NSIS (`src-tauri/nsis/hooks.nsh`) agar opsi centang hapus data aplikasi ikut membersihkan folder `data\` secara tuntas.
+
+### Diperbaiki
+- **Scroll Daftar Kartu Akun:** Memisahkan wadah *scroll* (`.account-list`) dari *grid* kartu akun (`.account-grid` / `.account-stack`), sehingga seluruh kartu tetap berukuran penuh dan dapat di-*scroll* ke bawah saat jumlah akun banyak atau saat panel *Log Aktivitas* dibuka.
+- **Kompilasi & Otomasi Rilis:** Menambahkan deklarasi tipe Vite (`src/vite-env.d.ts`), memperbaiki impor `std::time::Duration` di `src-tauri/src/lib.rs`, dan memperbaiki indentasi YAML pada `.github/workflows/release.yml`.
+
+### Dokumentasi & Repositori
+- Merapikan template laporan *issue* (`.github/ISSUE_TEMPLATE/`) serta memperbarui badge status *workflow* dan panduan *build* lokal di `README.md`.
+
 ## [1.1.0] - 2026-12-20
 ### Ditambahkan
 - Logo aplikasi transparan baru berbasis aset grafis resmi beserta ikon aplikasi dan *System Tray* beresolusi tinggi.
