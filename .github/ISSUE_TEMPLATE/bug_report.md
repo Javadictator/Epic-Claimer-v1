@@ -25,7 +25,7 @@ Tempel potongan log dari panel Log Aktivitas di sini (hapus atau sensor email/da
 ```
 
 ## Informasi Sistem
-- **Versi Aplikasi:** v1.1.0
+- **Versi Aplikasi:** v1.1.1
 - **Versi Windows:** Windows 10 / Windows 11
 - **Mode:** Installer NSIS / Portable
-- **Jumlah Akun:** ...
+- **Jumlah Akun:** ... (diperlukan)
