@@ -21,10 +21,12 @@
     "copyright": "Copyright © 2026 Willy Asyraf - Terusan Network",
     "shortDescription": "Epic Claimer v1.1.0 - Windows Edition",
     "longDescription": "Aplikasi otomatis klaim game gratis Epic Games Store oleh Willy Asyraf (Terusan Network).",
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "windows": {
       "nsis": {
-        "installMode": "both"
+        "installMode": "both",
         "installerHooks": "nsis/hooks.nsh"
       }
     }
