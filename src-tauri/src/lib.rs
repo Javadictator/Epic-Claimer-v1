@@ -1735,7 +1735,7 @@ pub fn run() {
             let (safe_x, safe_y, safe_w, safe_h) = clamp_to_monitor(app.handle(), req_w, req_h, init_cfg.win_x, init_cfg.win_y);
 
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                .title("Epic Claimer v1.1.0 - Windows Edition")
+                .title("Epic Claimer v1.1.1 - Windows Edition")
                 .inner_size(safe_w, safe_h)
                 .position(safe_x, safe_y)
                 .visible(!start_minimized)
@@ -1748,7 +1748,7 @@ pub fn run() {
 
             let mut tray_builder = TrayIconBuilder::with_id("main-tray")
                 .menu(&menu)
-                .tooltip("Epic Claimer v1.1.0 - Windows Edition")
+                .tooltip("Epic Claimer v1.1.1 - Windows Edition")
                 .on_tray_icon_event(|tray, event| {
                     if let TrayIconEvent::Click {
                         button: MouseButton::Left,
@@ -1799,12 +1799,12 @@ pub fn run() {
                                 let _ = handle
                                     .notification()
                                     .builder()
-                                    .title("Epic Claimer v1.1.0 — Waktunya Klaim!")
+                                    .title("Epic Claimer v1.1.1 — Waktunya Klaim!")
                                     .body("Jadwal klaim game gratis berikutnya telah tiba.")
                                     .show();
 
                                 if let Some(tray) = handle.tray_by_id("main-tray") {
-                                    let _ = tray.set_tooltip(Some("Epic Claimer v1.1.0 — Waktunya klaim game gratis!"));
+                                    let _ = tray.set_tooltip(Some("Epic Claimer v1.1.1 — Waktunya klaim game gratis!"));
                                 }
                                 play_windows_alarm_sound();
                                 if let Some(w) = handle.get_webview_window("main") {
