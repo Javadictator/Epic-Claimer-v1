@@ -15,7 +15,7 @@ Dikembangkan oleh **Willy Asyraf** — **Terusan Network** · Tag: `v1.1.1`
 
 ## Demo Interaktif
 
-![Demo Alur Epic Claimer v1.1.1](docs/demo.gif)
+![Demo Alur Epic Claimer v1.1.0](docs/demo.gif)
 
 ## Tangkapan Layar
 
