@@ -1,6 +1,6 @@
 # Epic Claimer v1.1.1 - Windows Edition
 
-Pembaruan besar yang berfokus pada akurasi alur klaim, kestabilan multi-akun (36+ akun), tampilan profesional dengan logo baru, serta integrasi alarm Windows 11.
+Pembaruan besar yang berfokus pada akurasi alur klaim, kestabilan multi-akun (50+ akun), tampilan profesional dengan logo baru, serta integrasi alarm Windows 11.
 
 ## Sorotan Pembaruan
 - **Alur Periksa Status & Klaim Terpisah:** Kini tombol **Periksa Status** dan **Klaim** dipisahkan per akun. Jika game belum dimiliki, tombol *Periksa Status* berubah menjadi *Klaim*. Jika sudah dimiliki, status terkunci menjadi *Sudah Diklaim*.
