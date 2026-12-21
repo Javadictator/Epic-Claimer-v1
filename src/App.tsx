@@ -772,7 +772,7 @@ export default function App() {
               <span className="brand-dot" />
               {onlineCount}/{accounts.length} akun aktif
             </span>
-            <span className="version-badge">v1.1.0</span>
+            <span className="version-badge">v1.1.1</span>
           </div>
         </div>
         <div className="header-actions">
@@ -1462,7 +1462,7 @@ export default function App() {
               <div className="about-hero">
                 <img src={logoImg} alt="Logo Epic Claimer" className="about-logo" />
                 <div>
-                  <div className="about-title">Epic Claimer v1.1.0</div>
+                  <div className="about-title">Epic Claimer v1.1.1</div>
                   <div className="about-sub">Windows Edition · Terusan Network</div>
                 </div>
               </div>
